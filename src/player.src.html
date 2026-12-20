@@ -1702,6 +1702,31 @@
     renderBookmarks();
     showRestoreHint();
   </script>
+<!-- NoUploadWeb：使用說明與常見問題（比照購物清單） -->
+<style>
+.nuw-help{max-width:720px;margin:40px auto 0;padding:24px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:15px;line-height:1.75;text-align:left}
+.nuw-help h2{font-size:18px;margin:0 0 8px}
+.nuw-help h3{font-size:15px;margin:16px 0 2px}
+.nuw-help ol{padding-left:1.4em;margin:0 0 28px}
+.nuw-help li{margin-bottom:6px}
+.nuw-help p{margin:0 0 6px;opacity:.85}
+.nuw-code{font-size:12.5px;line-height:1.5;background:rgba(128,128,128,.12);border-radius:8px;padding:10px 12px;margin:6px 0 8px;white-space:pre-wrap;word-break:break-word;text-align:left}
+</style>
+<section class="nuw-help" aria-label="使用說明與常見問題">
+  <h2>MP3 書籤播放器怎麼用</h2>
+  <ol><li>按「📂 選擇音訊檔案」，挑電腦或手機裡的 MP3、WAV、M4A 或 OGG。</li><li>播放時聽到想記下的地方，按「🔖 新增書籤」（電腦可以按 B 鍵）並打上備註。之後點清單裡的書籤，就會跳回那個時間。</li><li>想剪下一段：在「✂️ 剪輯」設定起點 A 和終點 B，按「⬇ 匯出片段」。想照書籤切成很多段，按「📦 分割並下載 ZIP」。</li><li>換電腦要繼續用，先按「💾 匯出 JSON」存下書籤，到新電腦選同一個音檔後按「📂 匯入 JSON」。</li></ol>
+  <h2>常見問題</h2>
+  <h3>音檔會上傳嗎？</h3>
+  <p>不會。音檔只在你的瀏覽器裡讀取和剪輯，這個網頁不會連到其他網站。</p>
+  <h3>書籤會記住嗎？</h3>
+  <p>會。書籤和播放位置存在這個瀏覽器裡，下次選同一個檔案就會自動還原。</p>
+  <h3>剪下來的音質會變差嗎？</h3>
+  <p>MP3 是直接切開，不重新壓縮，音質不變；其他格式會存成 WAV。</p>
+  <h3>沒有網路可以用嗎？</h3>
+  <p>要有網路才能打開這個網頁。</p>
+  <h3>要收費或註冊嗎？</h3>
+  <p>免費使用，也不用註冊帳號，用瀏覽器打開就能用。</p>
+</section>
 <!-- NoUploadWeb：回首頁連結（本頁的安全政策不載入外部程式，所以只放靜態連結） -->
 <p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費、資料不上傳的小工具：NoUploadWeb 首頁</a></p>
 </body>

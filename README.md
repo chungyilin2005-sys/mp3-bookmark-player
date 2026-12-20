@@ -42,3 +42,8 @@ node build.mjs
 
 網址是 https://nouploadweb.com/mp3-bookmark-player/。`src/player.src.html` 的 `<head>` 加了搜尋與分享用的 description、canonical、og 標記，頁面最下方加了一行回 NoUploadWeb 首頁的靜態連結。因為本頁的安全政策（CSP）只允許內嵌程式、不允許連網，所以沒有載入其他工具共用的 `/shared/nuw.js`，也就沒有「你可能也會用」推薦；要加的話得放寬 CSP，不建議。
 
+
+
+## 使用說明與常見問題（2026-12-20）
+
+頁面上的「怎麼用」和「常見問題」是寫死在 HTML 裡的文字（比照購物清單，Google 也讀得到）。改了按鈕名稱、功能或資料存放方式時，記得一起改這段說明，不然說明會和畫面對不上。

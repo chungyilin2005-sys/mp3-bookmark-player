@@ -37,3 +37,8 @@ node build.mjs
 會用 `tailwindcss@3.4.17` 編譯 CSS、內嵌到頁面，並重新計算 CSP 雜湊，輸出 `index.html`。
 
 > 修改 `<script>` 後一定要重新建置，否則 CSP 雜湊不符，頁面的 JavaScript 會被瀏覽器擋下。
+
+## NoUploadWeb（2026-12-20）
+
+網址是 https://nouploadweb.com/mp3-bookmark-player/。`src/player.src.html` 的 `<head>` 加了搜尋與分享用的 description、canonical、og 標記，頁面最下方加了一行回 NoUploadWeb 首頁的靜態連結。因為本頁的安全政策（CSP）只允許內嵌程式、不允許連網，所以沒有載入其他工具共用的 `/shared/nuw.js`，也就沒有「你可能也會用」推薦；要加的話得放寬 CSP，不建議。
+

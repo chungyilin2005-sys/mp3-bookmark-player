@@ -28,7 +28,8 @@ try {
 
   const csp = [
     "default-src 'none'",
-    `script-src ${hashes.join(' ')}`,
+    // AdSense 載入程式（adsbygoogle.js）所在網域；其他外部來源仍一律封鎖
+    `script-src ${hashes.join(' ')} https://pagead2.googlesyndication.com`,
     "style-src 'unsafe-inline'",
     'media-src blob:',
     'img-src data:',

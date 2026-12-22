@@ -20,8 +20,8 @@
 
 ## 安全性
 
-- 不載入任何外部資源（CSS 已預先編譯內嵌，不使用 CDN、Google Fonts）
-- Content-Security-Policy 只允許執行雜湊值相符的內嵌 script
+- 除了 `<head>` 的 Google AdSense 載入程式，不載入任何外部資源（CSS 已預先編譯內嵌，不使用 CDN、Google Fonts）
+- Content-Security-Policy 只允許執行雜湊值相符的內嵌 script，以及來自 `https://pagead2.googlesyndication.com` 的 script（AdSense）
 - 使用者文字一律以 `textContent` 寫入，不經過 `innerHTML`
 - 匯入 JSON 有大小、筆數、備註長度限制
 - 剪輯與 ZIP 打包全部在瀏覽器內完成，不使用外部函式庫、不上傳任何資料

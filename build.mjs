@@ -32,14 +32,17 @@ try {
     `script-src ${hashes.join(' ')} https://pagead2.googlesyndication.com`,
     "style-src 'unsafe-inline'",
     'media-src blob:',
-    'img-src data:',
+    // 'self'：主畫面圖示、manifest.webmanifest、sw.js（離線與安裝用）
+    "img-src 'self' data:",
+    "manifest-src 'self'",
+    "worker-src 'self'",
     "base-uri 'none'",
     "form-action 'none'"
   ].join('; ');
 
   html = html.replace('__CSP__', csp);
 
-  // 小圖示：src/favicon.svg 轉成 data URI 內嵌（CSP 只允許 img-src data:）
+  // 小圖示：src/favicon.svg 轉成 data URI 內嵌（網頁分頁圖示用）
   const svg = readFileSync(join(root, 'src', 'favicon.svg'), 'utf8').trim();
   const favicon = 'data:image/svg+xml,' + encodeURIComponent(svg);
   html = html.replace('__FAVICON__', () => favicon);

@@ -1,0 +1,31 @@
+{
+  "name": "MP3 時間軸書籤播放器",
+  "short_name": "MP3 書籤",
+  "description": "在音檔時間軸上加書籤、A-B 段落循環、剪出片段，聽課和練聽力用。免費、免註冊，資料只存在你自己的瀏覽器。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#2563eb",
+  "background_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

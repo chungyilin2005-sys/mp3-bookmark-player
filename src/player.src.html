@@ -16,6 +16,10 @@
 <meta property="og:description" content="在音檔時間軸上加書籤、A-B 段落循環、剪出片段，聽課和練聽力用。免費、免註冊，資料只存在你自己的瀏覽器。">
 <meta property="og:url" content="https://nouploadweb.com/mp3-bookmark-player/">
   <link rel="icon" type="image/svg+xml" href="__FAVICON__">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-title" content="MP3 書籤">
   <style>
 /*__TAILWIND__*/
     body {
@@ -1711,6 +1715,8 @@
 .nuw-help ol{padding-left:1.4em;margin:0 0 28px}
 .nuw-help li{margin-bottom:6px}
 .nuw-help p{margin:0 0 6px;opacity:.85}
+.nuw-install{font:inherit;font-weight:600;padding:10px 18px;margin:6px 0 4px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.nuw-install[hidden]{display:none}
 .nuw-code{font-size:12.5px;line-height:1.5;background:rgba(128,128,128,.12);border-radius:8px;padding:10px 12px;margin:6px 0 8px;white-space:pre-wrap;word-break:break-word;text-align:left}
 </style>
 <section class="nuw-help" aria-label="使用說明與常見問題">
@@ -1724,10 +1730,26 @@
   <h3>剪下來的音質會變差嗎？</h3>
   <p>MP3 是直接切開，不重新壓縮，音質不變；其他格式會存成 WAV。</p>
   <h3>沒有網路可以用嗎？</h3>
-  <p>要有網路才能打開這個網頁。</p>
+  <p>可以。先在有網路時打開一次，之後沒網路也能打開，音檔照樣從你的手機或電腦選。</p>
   <h3>要收費或註冊嗎？</h3>
   <p>免費使用，也不用註冊帳號，用瀏覽器打開就能用。</p>
+  <h2 style="margin-top:28px">加到手機主畫面</h2>
+  <p>加到主畫面後，點圖示就能像 App 一樣全螢幕開啟，沒網路也能用。</p>
+  <p><b>iPhone／iPad：</b>用 Safari 開啟本頁，按「分享」按鈕，選「加入主畫面」。</p>
+  <p><b>Android：</b>用 Chrome 開啟本頁，點右上角選單「⋮」，選「安裝應用程式」或「加到主畫面」。</p>
+  <p><button type="button" class="nuw-install" id="installBtn" hidden>安裝到主畫面</button></p>
 </section>
+<script>
+// 離線：註冊 service worker（只存本工具自己的檔案）
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// 安裝按鈕：瀏覽器可以安裝時（beforeinstallprompt）才顯示，不讓瀏覽器自己跳提示
+(function(){
+  var deferred=null, b=document.getElementById('installBtn');
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;b.hidden=false;});
+  addEventListener('appinstalled',function(){b.hidden=true;});
+  b.addEventListener('click',function(){if(!deferred)return;var p=deferred;deferred=null;p.prompt();p.userChoice.then(function(){b.hidden=true;});});
+})();
+</script>
 <!-- NoUploadWeb：回首頁連結（本頁的安全政策不載入外部程式，所以只放靜態連結） -->
 <p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費、資料不上傳的小工具：NoUploadWeb 首頁</a></p>
 </body>
